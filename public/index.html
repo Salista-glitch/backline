@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Reserve rehearsal studio equipment by the hour.">
+    <meta name="theme-color" content="#f7f4ed">
+    <title>Backline | Studio Equipment Booking</title>
+    <link rel="icon" href="/assets/backline-icon.png" type="image/png">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#equipment">Skip to equipment</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/" aria-label="Backline home">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          Backline
+        </a>
+        <nav aria-label="Main navigation">
+          <a class="nav-link" href="#equipment">Equipment</a>
+          <button class="button button-outline my-bookings" type="button" id="open-bookings">
+            My bookings <span class="count" id="booking-count" aria-hidden="true">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="hero-label">Johannesburg rehearsal studio</p>
+          <h1 id="intro-title">Book studio<br><span>equipment.</span></h1>
+          <p>Reserve the gear you need for your next session, one hour at a time.</p>
+          <a class="button button-accent" href="#equipment">Browse equipment</a>
+        </div>
+      </section>
+
+      <section class="inventory" id="equipment" aria-labelledby="equipment-title">
+        <div class="section-heading">
+          <h2 id="equipment-title">Equipment</h2>
+          <p class="studio-hours">Studio hours <strong>10:00–18:00 SAST</strong></p>
+        </div>
+        <div class="inventory-toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Filter equipment">
+            <button type="button" aria-pressed="true" data-filter="all">All gear</button>
+            <button type="button" aria-pressed="false" data-filter="Amps">Amps</button>
+            <button type="button" aria-pressed="false" data-filter="Keys">Keys</button>
+            <button type="button" aria-pressed="false" data-filter="Drums">Drums</button>
+            <button type="button" aria-pressed="false" data-filter="Recording">Recording</button>
+          </div>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="load-state" id="catalog-status" role="status">
+          <p id="catalog-message">Loading equipment…</p>
+          <button class="button button-outline" type="button" id="retry-catalog" hidden>Try again</button>
+        </div>
+        <div class="gear-grid" id="gear-grid" aria-busy="true"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span class="footer-wordmark">Backline</span>
+        <p>Portfolio demo using fictional equipment and reservations.</p>
+      </div>
+    </footer>
+
+    <dialog id="booking-dialog" class="dialog" aria-labelledby="booking-title">
+      <div class="dialog-inner">
+        <header class="dialog-heading">
+          <div>
+            <p class="dialog-label">Reserve equipment</p>
+            <h2 id="booking-title"></h2>
+          </div>
+          <button type="button" class="icon-button" id="close-booking" aria-label="Close booking">×</button>
+        </header>
+        <form id="booking-form">
+          <div class="form-section">
+            <h3>Pick a date</h3>
+            <div class="date-grid" id="dates" role="group" aria-label="Booking date"></div>
+          </div>
+          <div class="form-section">
+            <div class="subheading">
+              <h3>Pick an hour</h3>
+              <span>Johannesburg time</span>
+            </div>
+            <p class="notice" id="slots-message" role="status"></p>
+            <div class="slot-grid" id="slots" role="group" aria-label="One-hour studio slots"></div>
+          </div>
+          <div class="dialog-actions">
+            <p class="selection" id="selection">Choose an available time.</p>
+            <button type="submit" class="button button-accent" id="reserve-slot" disabled>Reserve slot</button>
+          </div>
+          <p class="form-message" id="booking-message" role="alert"></p>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="bookings-dialog" class="dialog" aria-labelledby="bookings-title">
+      <div class="dialog-inner">
+        <header class="dialog-heading">
+          <div>
+            <p class="dialog-label">Your guest demo</p>
+            <h2 id="bookings-title">My bookings</h2>
+          </div>
+          <button type="button" class="icon-button" id="close-bookings" aria-label="Close my bookings">×</button>
+        </header>
+        <p class="notice" id="bookings-status" role="status"></p>
+        <ul class="booking-list" id="booking-list"></ul>
+        <p class="demo-info">This browser keeps your demo bookings for up to 24 hours.</p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <template id="gear-template">
+      <article class="gear-card">
+        <div class="gear-photo"></div>
+        <div class="gear-copy">
+          <p class="gear-category"></p>
+          <h3></h3>
+          <p class="gear-description"></p>
+          <button class="button button-outline view-times" type="button">View times</button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
